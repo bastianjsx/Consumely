@@ -2,6 +2,10 @@
 
 A full-stack personal care and consumable inventory tracker built with **React + TypeScript** and **Spring Boot + Supabase**. Consumely helps you track active stock, backup stash packs, daily consumption pace, expiration risk, and restock timelines.
 
+## Preview
+<img src="./assets/dashboard.png" width="800" alt="Consumely Dashboard">
+<img src="./assets/inventory.png" width="800" alt="Consumely Inventory">
+
 ---
 
 ## Key Features
@@ -126,28 +130,6 @@ npm install
 npm run dev
 ```
 The app runs on `http://localhost:5173`.
-
----
-
-## Verification & Tests
-
-### Frontend
-```bash
-cd frontend
-npm run lint         # oxlint
-npx tsc --noEmit     # TypeScript typecheck
-npm run build        # Production build
-```
-
-### Backend
-```bash
-cd backend
-# Windows
-.\mvnw.cmd test
-
-# macOS / Linux
-./mvnw test
-```
 
 ---
 
