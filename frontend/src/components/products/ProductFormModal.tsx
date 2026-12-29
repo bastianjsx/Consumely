@@ -201,7 +201,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         </div>
 
         <form onSubmit={handleSubmit(onValidSubmit)} className="flex-1 overflow-y-auto">
-          <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-7 space-y-6 text-xs">
               <div>
                 <div className="pb-2 border-b border-border-subtle text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-3.5 flex items-center gap-1.5">

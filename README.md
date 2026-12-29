@@ -131,6 +131,11 @@ npm run dev
 ```
 The app runs on `http://localhost:5173`.
 
+### Demo Mode (no backend)
+Set `VITE_DEMO_MODE=true` to run the frontend alone with sample products. There is no login, and changes are saved only in the visitor's browser.
+
+To deploy the demo on Vercel, import the repository, set **Root Directory** to `frontend`, and add the environment variable `VITE_DEMO_MODE` = `true`.
+
 ---
 
 ## API Overview

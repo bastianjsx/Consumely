@@ -118,7 +118,7 @@ export const StatCard: React.FC<StatCardProps> = ({ products }) => {
               key={card.id}
               type="button"
               onClick={() => navigate(card.to)}
-              className="group flex items-center gap-3.5 p-3.5 text-left rounded-xl hover:bg-slate-50/80 transition-colors cursor-pointer"
+              className="group flex min-w-0 items-center gap-3.5 p-3.5 text-left rounded-xl hover:bg-slate-50/80 transition-colors cursor-pointer"
             >
               <div
                 className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}

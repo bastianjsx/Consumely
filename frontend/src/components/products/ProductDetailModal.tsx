@@ -184,9 +184,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="detail-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center bg-black/40 p-3 sm:p-4 overflow-y-auto"
     >
-      <div className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl animate-in fade-in-50 zoom-in-95 my-8">
+      <div className="w-full max-w-xl rounded-3xl bg-white p-4 sm:p-6 shadow-2xl animate-in fade-in-50 zoom-in-95 my-4 sm:my-auto">
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3.5">
             <ProductThumbnail

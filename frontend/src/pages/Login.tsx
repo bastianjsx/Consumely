@@ -178,7 +178,7 @@ export const Login: React.FC = () => {
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-background px-4 py-12">
-      <div className="w-full max-w-md space-y-6 rounded-3xl border border-border-subtle bg-white p-8 shadow-[0_4px_24px_rgba(38,61,89,0.06)]">
+      <div className="w-full max-w-md space-y-6 rounded-3xl border border-border-subtle bg-white p-5 sm:p-8 shadow-[0_4px_24px_rgba(38,61,89,0.06)]">
 
         <div className="text-center space-y-2">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-1">

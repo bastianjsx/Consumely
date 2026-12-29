@@ -84,7 +84,7 @@ export const UsageTracking: React.FC<UsageTrackingProps> = ({ products, isLoadin
   }
 
   return (
-    <div className="rounded-2xl border border-border-subtle bg-white p-5 shadow-[0_2px_12px_rgba(38,61,89,0.03)] relative">
+    <div className="rounded-2xl border border-border-subtle bg-white p-4 sm:p-5 shadow-[0_2px_12px_rgba(38,61,89,0.03)] relative">
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border-subtle/70">
         <div className="flex items-center gap-2">

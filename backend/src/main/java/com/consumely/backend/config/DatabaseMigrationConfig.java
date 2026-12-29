@@ -103,13 +103,6 @@ public class DatabaseMigrationConfig {
             } catch (Exception e) {
                 log.debug("Notice on category migration: {}", e.getMessage());
             }
-
-            try {
-                jdbcTemplate.execute("UPDATE auth.users SET email_confirmed_at = NOW() WHERE email_confirmed_at IS NULL AND email IS NOT NULL;");
-                log.info("Database migration: auto-confirmed unconfirmed Supabase auth users");
-            } catch (Exception e) {
-                log.debug("Notice on auth.users auto-confirm migration: {}", e.getMessage());
-            }
         };
     }
 }

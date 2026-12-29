@@ -1,10 +1,8 @@
 import type { Product, ProductFormData, StockStatus, ProductCondition, ProductHistoryLog } from '../types/product.ts'
 import { productApi } from './productApi.ts'
+import { HISTORY_STORAGE_KEY, PRODUCTS_STORAGE_KEY as STORAGE_KEY } from './storageKeys.ts'
 import { parseAnyDate } from '../utils/dateUtils.ts'
 import { differenceInCalendarDays, addDays, format } from 'date-fns'
-
-const STORAGE_KEY = 'consumely_products_v1'
-const HISTORY_STORAGE_KEY = 'consumely_product_history_v1'
 
 const generateSeedProductHistory = (product: Product): ProductHistoryLog[] => {
   const now = new Date()

@@ -64,7 +64,7 @@ export const StatusFilterDropdown: React.FC<StatusFilterDropdownProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2 rounded-lg border border-border-subtle bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-surface/50 transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-primary/40 select-none shadow-2xs"
+        className="flex w-full items-center gap-2 rounded-lg border border-border-subtle bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-surface/50 transition-all cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-primary/40 select-none shadow-2xs"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
       >
@@ -74,7 +74,7 @@ export const StatusFilterDropdown: React.FC<StatusFilterDropdownProps> = ({
           <span>{selectedOption.label}</span>
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-slate-400 transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 ml-auto shrink-0 text-slate-400 transition-transform duration-150 ${
             isOpen ? 'rotate-180 text-primary' : ''
           }`}
           aria-hidden="true"

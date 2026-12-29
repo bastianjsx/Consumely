@@ -144,7 +144,7 @@ export const ShoppingListView: React.FC<ShoppingListViewProps> = ({
     filteredItems.every((item) => selectedIds.has(item.product.id))
 
   return (
-    <section className="rounded-2xl border border-border-subtle bg-white p-5 shadow-[0_2px_12px_rgba(38,61,89,0.03)] space-y-4">
+    <section className="rounded-2xl border border-border-subtle bg-white p-3 sm:p-5 shadow-[0_2px_12px_rgba(38,61,89,0.03)] space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1.5">
           {FILTER_KEYS.map((key) => {
@@ -207,7 +207,7 @@ export const ShoppingListView: React.FC<ShoppingListViewProps> = ({
         <div className="space-y-5">
           {timelineGroups.map((group) => (
             <div key={group.key} className="space-y-2">
-              <div className="flex items-center justify-between px-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
                 <div className="flex items-center gap-2">
                   <span
                     className={`h-2.5 w-2.5 rounded-full ${
@@ -314,7 +314,7 @@ export const ShoppingListView: React.FC<ShoppingListViewProps> = ({
             </div>
             <div className="text-right">
               <p className="text-[11px] font-medium text-slate-500">Estimated Total</p>
-              <p className="text-lg font-extrabold text-dark-blue leading-tight">
+              <p className="whitespace-nowrap text-lg font-extrabold text-dark-blue leading-tight">
                 {formatRupiah(selectedTotal)}
               </p>
             </div>

@@ -46,8 +46,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   return (
     <aside
-      className={`fixed top-0 bottom-0 left-0 z-50 flex w-64 flex-col justify-between bg-dark-blue text-white p-5 shadow-2xl lg:shadow-lg transition-transform duration-300 ease-in-out select-none ${
-        isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+      className={`fixed top-0 bottom-0 left-0 z-50 flex w-64 flex-col justify-between bg-dark-blue text-white p-5 shadow-2xl lg:shadow-lg overflow-y-auto transition-[transform,visibility] duration-300 ease-in-out select-none ${
+        isOpen ? 'translate-x-0' : 'invisible -translate-x-full lg:visible lg:translate-x-0'
       } ${className}`}
       aria-label="Sidebar Navigation"
     >

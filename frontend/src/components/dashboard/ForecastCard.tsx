@@ -195,7 +195,7 @@ export const ForecastCard: React.FC<ForecastCardProps> = ({ products, referenceT
   const getY = (val: number) => chartBaseY - (Math.min(val, maxSpend) / maxSpend) * chartRangeY
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 shadow-[0_2px_12px_rgba(38,61,89,0.03)] relative">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-4 sm:p-5 shadow-[0_2px_12px_rgba(38,61,89,0.03)] relative">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-border-subtle/60">
         <div>
           <div className="flex items-center gap-2">
@@ -336,16 +336,6 @@ export const ForecastCard: React.FC<ForecastCardProps> = ({ products, referenceT
                     const y = getY(d.actualSpend)
                     return (
                       <g key={d.id} onMouseEnter={() => setHoveredBar(d)} onMouseLeave={() => setHoveredBar(null)} className="cursor-pointer">
-                        <text
-                          x={xCenter}
-                          y={y - 6}
-                          textAnchor="middle"
-                          className={`text-[9px] font-semibold transition-colors select-none ${
-                            isHovered ? 'fill-dark-blue font-bold' : 'fill-slate-500'
-                          }`}
-                        >
-                          {d.shortLabel}
-                        </text>
                         <path
                           d={`M ${xPos} ${chartBaseY} L ${xPos} ${y + r} Q ${xPos} ${y} ${xPos + r} ${y} L ${xPos + barWidth - r} ${y} Q ${xPos + barWidth} ${y} ${xPos + barWidth} ${y + r} L ${xPos + barWidth} ${chartBaseY} Z`}
                           className={`transition-all duration-150 ${isHovered ? 'fill-dark-blue' : 'fill-primary'}`}
@@ -360,16 +350,6 @@ export const ForecastCard: React.FC<ForecastCardProps> = ({ products, referenceT
 
                     return (
                       <g key={d.id} onMouseEnter={() => setHoveredBar(d)} onMouseLeave={() => setHoveredBar(null)} className="cursor-pointer">
-                        <text
-                          x={xCenter}
-                          y={totalY - 6}
-                          textAnchor="middle"
-                          className={`text-[9px] font-semibold transition-colors select-none ${
-                            isHovered ? 'fill-dark-blue font-bold' : 'fill-sky-700 font-bold'
-                          }`}
-                        >
-                          {d.shortLabel}
-                        </text>
                         <path
                           d={`M ${xPos} ${actualY} L ${xPos} ${totalY + r} Q ${xPos} ${totalY} ${xPos + r} ${totalY} L ${xPos + barWidth - r} ${totalY} Q ${xPos + barWidth} ${totalY} ${xPos + barWidth} ${totalY + r} L ${xPos + barWidth} ${actualY}`}
                           fill="url(#hatchedBarPattern)"
@@ -405,16 +385,6 @@ export const ForecastCard: React.FC<ForecastCardProps> = ({ products, referenceT
                   const projY = getY(d.projectedSpend)
                   return (
                     <g key={d.id} onMouseEnter={() => setHoveredBar(d)} onMouseLeave={() => setHoveredBar(null)} className="cursor-pointer">
-                      <text
-                        x={xCenter}
-                        y={projY - 6}
-                        textAnchor="middle"
-                        className={`text-[9px] font-semibold transition-colors select-none ${
-                          isHovered ? 'fill-dark-blue font-bold' : 'fill-slate-500'
-                        }`}
-                      >
-                        {d.shortLabel}
-                      </text>
                       <path
                         d={`M ${xPos} ${chartBaseY} L ${xPos} ${projY + r} Q ${xPos} ${projY} ${xPos + r} ${projY} L ${xPos + barWidth - r} ${projY} Q ${xPos + barWidth} ${projY} ${xPos + barWidth} ${projY + r} L ${xPos + barWidth} ${chartBaseY} Z`}
                         fill="url(#hatchedBarPattern)"
@@ -427,6 +397,27 @@ export const ForecastCard: React.FC<ForecastCardProps> = ({ products, referenceT
                   )
                 })}
               </svg>
+            </div>
+
+            <div className="absolute inset-0 pointer-events-none text-[11px] font-semibold">
+              {monthlyData.map((d, index) => (
+                <span
+                  key={d.id}
+                  style={{
+                    left: `calc(3.25rem + (100% - 3.75rem) * ${(40 + index * 70) / 500})`,
+                    top: `${(getY(Math.max(d.actualSpend, d.projectedSpend)) / 150) * 100}%`,
+                  }}
+                  className={`absolute -translate-x-1/2 -translate-y-full pb-1 ${
+                    hoveredBar?.id === d.id
+                      ? 'text-dark-blue font-bold'
+                      : d.status === 'current'
+                        ? 'text-sky-700 font-bold'
+                        : 'text-slate-500'
+                  }`}
+                >
+                  {d.shortLabel}
+                </span>
+              ))}
             </div>
 
             {hoveredBar && (
@@ -478,7 +469,8 @@ export const ForecastCard: React.FC<ForecastCardProps> = ({ products, referenceT
                   onMouseEnter={() => setHoveredBar(d)}
                   onMouseLeave={() => setHoveredBar(null)}
                 >
-                  {d.label}
+                  {d.label.split(' ')[0]}
+                  {d.label.includes(' ') && <span className="hidden sm:inline"> {d.label.split(' ')[1]}</span>}
                 </span>
               )
             })}

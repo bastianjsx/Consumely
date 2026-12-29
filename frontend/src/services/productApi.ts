@@ -1,8 +1,13 @@
 import type { Product, ProductCategory, ProductFormData } from '../types/product.ts'
+import { demoProductApi } from './demoProductApi.ts'
+import { isDemoMode } from './demoMode.ts'
 import { supabase } from './supabaseClient.ts'
 
-const API_BASE_URL =
-  (import.meta.env.VITE_API_URL as string | undefined) || 'http://localhost:8080/api/v1/products'
+const BACKEND_URL = (
+  (import.meta.env.VITE_BACKEND_URL as string | undefined) || 'http://localhost:8080'
+).replace(/\/+$/, '')
+
+const API_BASE_URL = `${BACKEND_URL}/api/v1/products`
 
 const getHeaders = async (extraHeaders: Record<string, string> = {}): Promise<Record<string, string>> => {
   const headers: Record<string, string> = {
@@ -107,7 +112,7 @@ const handleResponse = async <T>(response: Response): Promise<T> => {
   return response.json() as Promise<T>
 }
 
-export const productApi = {
+const liveProductApi = {
 
   async getAll(search?: string, category?: string): Promise<Product[]> {
     const params = new URLSearchParams()
@@ -209,3 +214,5 @@ export const productApi = {
     await handleResponse<void>(response)
   },
 }
+
+export const productApi = isDemoMode ? demoProductApi : liveProductApi

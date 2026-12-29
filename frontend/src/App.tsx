@@ -1,13 +1,17 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
-import { AuthProvider } from './context/AuthContext.tsx'
+import { AuthProvider as LiveAuthProvider } from './context/AuthContext.tsx'
+import { DemoAuthProvider } from './context/DemoAuthProvider.tsx'
+import { isDemoMode } from './services/demoMode.ts'
 import { ProtectedRoute } from './components/auth/ProtectedRoute.tsx'
 import { DashboardLayout } from './components/layout/DashboardLayout.tsx'
 import { Dashboard } from './pages/Dashboard.tsx'
 import { MyProducts } from './pages/MyProducts.tsx'
 import { ShoppingList } from './pages/ShoppingList.tsx'
 import { Login } from './pages/Login.tsx'
+
+const AuthProvider = isDemoMode ? DemoAuthProvider : LiveAuthProvider
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -25,7 +29,7 @@ export function App() {
         <Toaster position="bottom-right" richColors />
         <AuthProvider>
           <Routes>
-            <Route path="/login" element={<Login />} />
+            <Route path="/login" element={isDemoMode ? <Navigate to="/" replace /> : <Login />} />
 
             <Route
               path="/"

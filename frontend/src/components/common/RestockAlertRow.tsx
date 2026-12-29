@@ -104,7 +104,7 @@ export const RestockAlertRow: React.FC<RestockAlertRowProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
+      <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
         {trailingSlot}
         <div className="text-right min-w-20">
           <span className="text-xs font-bold text-dark-blue">
